@@ -1,3 +1,4 @@
+using Gum;
 using MonoGameLibrary;
 using PrintToImpress.Scenes;
 
@@ -16,13 +17,16 @@ public class Game1 : Core
     protected override void Initialize()
     {
         base.Initialize();
-        LoadCurrentLevel();
+        GumService.Default.Initialize(this, Gum.Forms.DefaultVisualsVersion.V3);
+        GumService.Default.EnableExpandToWindow();
+        ChangeScene(new MainMenuScene(LoadCurrentLevel, Exit));
     }
 
     private void LoadCurrentLevel()
     {
         var level = new LevelScene(LevelMaps[_levelIndex], zoomPercent: 100);
         level.Completed += AdvanceLevel;
+        level.RestartRequested += LoadCurrentLevel;
         ChangeScene(level);
     }
 

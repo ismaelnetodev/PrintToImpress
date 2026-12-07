@@ -70,6 +70,9 @@ public class Builder : ContentBuilder
 
         content.Include<WildcardRule>("Levels/*.png");
         content.Include<WildcardRule>("Tiles/*.png");
+        content.Include<WildcardRule>("UI/*.png");
+        content.IncludeCopy<WildcardRule>("UI/*.fnt");
+        content.IncludeCopy<WildcardRule>("UI/*-license.txt");
         content.IncludeCopy<WildcardRule>("Levels/*.tmx");
 
         return content;

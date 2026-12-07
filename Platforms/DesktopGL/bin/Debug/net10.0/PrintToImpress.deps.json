@@ -8,12 +8,71 @@
     ".NETCoreApp,Version=v10.0": {
       "PrintToImpress/1.0.0": {
         "dependencies": {
+          "Gum.MonoGame": "2026.12.2.1",
           "MonoGame.Extended": "6.0.0",
           "MonoGame.Framework.DesktopGL": "3.8.6.1",
           "MonoGameLibrary": "1.0.0"
         },
         "runtime": {
           "PrintToImpress.dll": {}
+        }
+      },
+      "BrotliSharpLib/0.3.3": {
+        "runtime": {
+          "lib/netstandard2.0/BrotliSharpLib.dll": {
+            "assemblyVersion": "0.3.2.0",
+            "fileVersion": "0.3.3.0"
+          }
+        }
+      },
+      "CsvHelper/33.1.0": {
+        "runtime": {
+          "lib/net9.0/CsvHelper.dll": {
+            "assemblyVersion": "33.0.0.0",
+            "fileVersion": "33.1.0.26"
+          }
+        }
+      },
+      "FlatRedBall.GumCommon/2026.12.2.1": {
+        "dependencies": {
+          "BrotliSharpLib": "0.3.3",
+          "CsvHelper": "33.1.0",
+          "FlatRedBall.InterpolationCore": "2026.11.27.1138",
+          "SharpCompress": "0.48.0"
+        },
+        "runtime": {
+          "lib/net8.0/GumCommon.dll": {
+            "assemblyVersion": "2026.12.2.1",
+            "fileVersion": "2026.12.2.1"
+          }
+        }
+      },
+      "FlatRedBall.InterpolationCore/2026.11.27.1138": {
+        "runtime": {
+          "lib/netstandard2.0/FlatRedBall.InterpolationCore.dll": {
+            "assemblyVersion": "1.1.0.0",
+            "fileVersion": "1.1.0.0"
+          }
+        }
+      },
+      "Gum.MonoGame/2026.12.2.1": {
+        "dependencies": {
+          "FlatRedBall.GumCommon": "2026.12.2.1",
+          "TextCopy": "6.2.1"
+        },
+        "runtime": {
+          "lib/net8.0/MonoGameGum.dll": {
+            "assemblyVersion": "2026.12.2.1",
+            "fileVersion": "2026.12.2.1"
+          }
+        }
+      },
+      "Microsoft.Extensions.DependencyInjection.Abstractions/7.0.0": {
+        "runtime": {
+          "lib/net7.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
+            "assemblyVersion": "7.0.0.0",
+            "fileVersion": "7.0.22.51805"
+          }
         }
       },
       "MonoGame.Extended/6.0.0": {
@@ -138,6 +197,25 @@
           }
         }
       },
+      "SharpCompress/0.48.0": {
+        "runtime": {
+          "lib/net10.0/SharpCompress.dll": {
+            "assemblyVersion": "0.48.0.0",
+            "fileVersion": "0.48.0.0"
+          }
+        }
+      },
+      "TextCopy/6.2.1": {
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "7.0.0"
+        },
+        "runtime": {
+          "lib/net6.0/TextCopy.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
       "MonoGameLibrary/1.0.0": {
         "dependencies": {
           "MonoGame.Extended": "6.0.0"
@@ -156,6 +234,48 @@
       "type": "project",
       "serviceable": false,
       "sha512": ""
+    },
+    "BrotliSharpLib/0.3.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-/z74VNg6etlQK/N1mSD5Tz2qQUZqc3RMiuv2F8Q/MOfvg4l7a6lDYhQQTPd9s9saSokh1GqUD7JTuunOiQid8w==",
+      "path": "brotlisharplib/0.3.3",
+      "hashPath": "brotlisharplib.0.3.3.nupkg.sha512"
+    },
+    "CsvHelper/33.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-kqfTOZGrn7NarNeXgjh86JcpTHUoeQDMB8t9NVa/ZtlSYiV1rxfRnQ49WaJsob4AiGrbK0XDzpyKkBwai4F8eg==",
+      "path": "csvhelper/33.1.0",
+      "hashPath": "csvhelper.33.1.0.nupkg.sha512"
+    },
+    "FlatRedBall.GumCommon/2026.12.2.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-LeOqNjq4GNwA49FCA8v+e+ZtJzbPYHzCiJ/774vdfHa29xZk5rSBmLMVbh31hIN7Cwdg7IsLx1AOHrSh4H/6Gg==",
+      "path": "flatredball.gumcommon/2026.12.2.1",
+      "hashPath": "flatredball.gumcommon.2026.12.2.1.nupkg.sha512"
+    },
+    "FlatRedBall.InterpolationCore/2026.11.27.1138": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-d7CCRH5FjWiMQS/TInGdLpTuw86GRrP2+EmFIpOHRgzR08KhYQGMKa6WLoMARw8IGhG0bbyUExHSyFwsqjsz7w==",
+      "path": "flatredball.interpolationcore/2026.11.27.1138",
+      "hashPath": "flatredball.interpolationcore.2026.11.27.1138.nupkg.sha512"
+    },
+    "Gum.MonoGame/2026.12.2.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-KTml94QM8EK7UbVHjjaSZYJBo3aqYVWuFMak1yuhlWDCi9D+gn1LiEp917r1JvlCYPcxMns+tTKNhVxPcgVezw==",
+      "path": "gum.monogame/2026.12.2.1",
+      "hashPath": "gum.monogame.2026.12.2.1.nupkg.sha512"
+    },
+    "Microsoft.Extensions.DependencyInjection.Abstractions/7.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-h3j/QfmFN4S0w4C2A6X7arXij/M/OVw3uQHSOFxnND4DyAzO1F9eMX7Eti7lU/OkSthEE0WzRsfT/Dmx86jzCw==",
+      "path": "microsoft.extensions.dependencyinjection.abstractions/7.0.0",
+      "hashPath": "microsoft.extensions.dependencyinjection.abstractions.7.0.0.nupkg.sha512"
     },
     "MonoGame.Extended/6.0.0": {
       "type": "package",
@@ -191,6 +311,20 @@
       "sha512": "sha512-WYnil3DhQHzjCY0dM9I2B3r1vWip90AOuQd25KE4NrjPQBg0tBJFluRLm5YPnO5ZLDmwrfosY8jCQGQRmWI/Pg==",
       "path": "nvorbis/0.10.4",
       "hashPath": "nvorbis.0.10.4.nupkg.sha512"
+    },
+    "SharpCompress/0.48.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-6k0Sa9gf85Sz9Npy7jnn5UPerejrAa3FxU9Gq5T6PwFWHUhUIdF903TjPiJtrYjXFJsXbnccaWSNMHzEg27DwQ==",
+      "path": "sharpcompress/0.48.0",
+      "hashPath": "sharpcompress.0.48.0.nupkg.sha512"
+    },
+    "TextCopy/6.2.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ryejViUBmHQ2XMie2AiRBn7KVKu2Gh/hqrctGSAUf1BufwfPjr+MWuACNBaiG+40TMbWRDJZgV73Tpl9hggeRw==",
+      "path": "textcopy/6.2.1",
+      "hashPath": "textcopy.6.2.1.nupkg.sha512"
     },
     "MonoGameLibrary/1.0.0": {
       "type": "project",

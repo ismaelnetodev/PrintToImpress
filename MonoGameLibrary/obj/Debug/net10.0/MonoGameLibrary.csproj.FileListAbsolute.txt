@@ -22,3 +22,4 @@
 /home/ineto/Documentos/Projetos/JogoJam/PrintToImpress/MonoGameLibrary/obj/Debug/net10.0/refint/MonoGameLibrary.dll
 /home/ineto/Documentos/Projetos/JogoJam/PrintToImpress/MonoGameLibrary/obj/Debug/net10.0/MonoGameLibrary.pdb
 /home/ineto/Documentos/Projetos/JogoJam/PrintToImpress/MonoGameLibrary/obj/Debug/net10.0/ref/MonoGameLibrary.dll
+/home/ineto/Documentos/Projetos/JogoJam/PrintToImpress/MonoGameLibrary/obj/Debug/net10.0/MonoGameLibrary.sourcelink.json

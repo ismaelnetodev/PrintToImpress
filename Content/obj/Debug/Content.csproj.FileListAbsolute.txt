@@ -82,3 +82,4 @@
 /home/ineto/Documentos/Projetos/JogoJam/PrintToImpress/Content/obj/Debug/Content.pdb
 /home/ineto/Documentos/Projetos/JogoJam/PrintToImpress/Content/obj/Debug/Content.genruntimeconfig.cache
 /home/ineto/Documentos/Projetos/JogoJam/PrintToImpress/Content/obj/Debug/ref/Content.dll
+/home/ineto/Documentos/Projetos/JogoJam/PrintToImpress/Content/obj/Debug/Content.sourcelink.json

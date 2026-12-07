@@ -100,3 +100,105 @@ Content/Levels/maps/level02.tmx:
     Levels/maps/level02.tmx: 2026-12-07T14:07:42.7273083Z
   outputs:
     Content/Levels/maps/level02.tmx: 2026-12-07T14:07:42.7273083Z
+Content/UI/controls.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    UI/controls.png: 2026-12-07T14:49:59.5094499Z
+  outputs:
+    Content/UI/controls.xnb: 2026-12-07T14:50:00.4404627Z
+Content/UI/control-panel.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    UI/control-panel.png: 2026-12-07T21:05:41.7846229Z
+  outputs:
+    Content/UI/control-panel.xnb: 2026-12-07T21:06:23.4922791Z
+Content/UI/device-label.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    UI/device-label.png: 2026-12-07T21:05:41.7860589Z
+  outputs:
+    Content/UI/device-label.xnb: 2026-12-07T21:06:23.5837994Z
+Content/UI/BoldPixels.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    UI/BoldPixels.png: 2026-12-07T21:05:41.8495299Z
+  outputs:
+    Content/UI/BoldPixels.xnb: 2026-12-07T21:06:23.6252815Z
+Content/UI/BoldPixels.fnt:
+  contentRoot: Content
+  shouldBuild: false
+  importer: 
+  processor: 
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    UI/BoldPixels.fnt: 2026-12-07T21:06:51.5017938Z
+  outputs:
+    Content/UI/BoldPixels.fnt: 2026-12-07T21:06:51.5017938Z
+Content/UI/BoldPixels-license.txt:
+  contentRoot: Content
+  shouldBuild: false
+  importer: 
+  processor: 
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    UI/BoldPixels-license.txt: 2026-12-07T21:05:41.8504414Z
+  outputs:
+    Content/UI/BoldPixels-license.txt: 2026-12-07T21:05:41.8504414Z

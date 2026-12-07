@@ -9,6 +9,7 @@ using MonoGameLibrary.Graphics;
 using MonoGameLibrary.Input;
 using MonoGameLibrary.Scenes;
 using PrintToImpress.Entities;
+using PrintToImpress.UI;
 
 namespace PrintToImpress.Scenes;
 
@@ -26,11 +27,15 @@ public class LevelScene : Scene
     private bool _exitOpen;
     private bool _completed;
     public event Action Completed;
+    public event Action RestartRequested;
     private List<Box> _boxes;
     private HashSet<Point> _printableFloor;
     private Func<Point, Box> _printBox;
-    private Rectangle? _preview;
+    private Point _cursorPosition;
+    private Point _lastCursorDirection;
+    private float _repeatDelay;
     private bool _canPrint;
+    private ControlHints _controlHints;
     private Texture2D _floor;
     private Texture2D _walls;
     private Texture2D _pixel;
@@ -45,6 +50,8 @@ public class LevelScene : Scene
     {
         _elements = Tilemap.LoadElements(Content, _mapPath, out _mapSize).ToLookup(element => element.Class);
         _player = new Player(_elements["PlayerSpawn"].Single().Position);
+        var spawn = (_player.Position + new Vector2(TileSize / 2f)).ToPoint();
+        _cursorPosition = new Point(spawn.X / TileSize * TileSize, spawn.Y / TileSize * TileSize);
         _wallPositions = _elements["Wall"].Select(tile => tile.Position.ToPoint()).ToHashSet();
         _boxes = _elements["Box"].Select(tile => new Box(tile.Position.ToPoint(), Color.Orange)).ToList();
         _switchPositions = _elements["Switch"].Select(tile => tile.Position.ToPoint()).ToHashSet();
@@ -56,6 +63,7 @@ public class LevelScene : Scene
         foreach (var marker in _elements["Switch"].Concat(_elements["Exit"]))
             _printableFloor.RemoveWhere(point => TileBounds(point).Intersects(TileBounds(marker.Position.ToPoint())));
 
+        _controlHints = new ControlHints(Content);
         _floor = Content.Load<Texture2D>("Tiles/floor");
         _walls = Content.Load<Texture2D>("Tiles/wall2");
         _pixel = new Texture2D(Core.GraphicsDevice, 1, 1);
@@ -68,8 +76,18 @@ public class LevelScene : Scene
             return;
 
         var keyboard = Core.Input.Keyboard;
+        _controlHints.Update(Core.Input);
+        var gamePad = Core.Input.ActiveGamePad;
+        if (keyboard.WasKeyJustPressed(Keys.R) || gamePad.WasButtonJustPressed(Buttons.Start))
+        {
+            RestartRequested?.Invoke();
+            return;
+        }
+
+        float elapsedSeconds = (float)gameTime.ElapsedGameTime.TotalSeconds;
         var obstacles = _exitOpen ? _wallPositions : _wallsWithClosedExits;
-        _player.Update(keyboard, (float)gameTime.ElapsedGameTime.TotalSeconds, TileSize, _mapSize, obstacles, _boxes);
+        _player.Update(keyboard, elapsedSeconds, TileSize, _mapSize, obstacles, _boxes,
+            GamePadInfo.CardinalDirection(gamePad.LeftThumbStick));
         if (keyboard.WasKeyJustPressed(Keys.OemPlus) || keyboard.WasKeyJustPressed(Keys.Add))
             _zoomPercent = Math.Min(300, _zoomPercent + 10);
         if (keyboard.WasKeyJustPressed(Keys.OemMinus) || keyboard.WasKeyJustPressed(Keys.Subtract))
@@ -90,7 +108,7 @@ public class LevelScene : Scene
             }
         }
 
-        UpdateScanner();
+        UpdateScanner(keyboard, gamePad, elapsedSeconds);
     }
 
     private void UpdateExitState()
@@ -100,21 +118,28 @@ public class LevelScene : Scene
 
     private static Rectangle TileBounds(Point position) => new Rectangle(position.X, position.Y, TileSize, TileSize);
 
-    private void UpdateScanner()
+    private void UpdateScanner(KeyboardInfo keyboard, GamePadInfo gamePad, float elapsedSeconds)
     {
-        var mouse = Core.Input.Mouse;
-        var viewport = Core.GraphicsDevice.Viewport;
-        _preview = null;
-        if (!viewport.Bounds.Contains(mouse.Position))
-            return;
+        int x = (keyboard.IsKeyDown(Keys.Right) ? 1 : 0) - (keyboard.IsKeyDown(Keys.Left) ? 1 : 0);
+        int y = (keyboard.IsKeyDown(Keys.Down) ? 1 : 0) - (keyboard.IsKeyDown(Keys.Up) ? 1 : 0);
+        var direction = x != 0 ? new Point(x, 0) : new Point(0, y);
+        if (direction == Point.Zero)
+            direction = GamePadInfo.CardinalDirection(gamePad.RightThumbStick);
 
-        var world = Vector2.Transform(mouse.Position.ToVector2(), Matrix.Invert(GetCameraTransform(viewport)));
-        if (world.X < 0 || world.Y < 0 || world.X >= _mapSize.X || world.Y >= _mapSize.Y)
-            return;
-
-        if (Core.Input.Keyboard.WasKeyJustPressed(Keys.E))
+        _repeatDelay -= elapsedSeconds;
+        bool changedDirection = direction != _lastCursorDirection;
+        if (direction != Point.Zero && (changedDirection || _repeatDelay <= 0))
         {
-            var source = _boxes.Find(box => TileBounds(box.Position).Contains(world.ToPoint()));
+            _cursorPosition.X = Math.Clamp(_cursorPosition.X + direction.X * TileSize, 0, _mapSize.X - TileSize);
+            _cursorPosition.Y = Math.Clamp(_cursorPosition.Y + direction.Y * TileSize, 0, _mapSize.Y - TileSize);
+            _repeatDelay = changedDirection ? 0.30f : 0.12f;
+        }
+        _lastCursorDirection = direction;
+
+        var tile = TileBounds(_cursorPosition);
+        if (keyboard.WasKeyJustPressed(Keys.E) || gamePad.WasButtonJustPressed(Buttons.A))
+        {
+            var source = _boxes.Find(box => TileBounds(box.Position).Contains(tile.Center));
             if (source != null)
                 _printBox = source.Scan();
         }
@@ -122,14 +147,12 @@ public class LevelScene : Scene
         if (_printBox == null)
             return;
 
-        var tile = TileBounds(new Point((int)world.X / TileSize * TileSize, (int)world.Y / TileSize * TileSize));
-        _preview = tile;
         var player = _player.Position;
         bool overlapsPlayer = player.X < tile.Right && player.X + TileSize > tile.Left &&
                               player.Y < tile.Bottom && player.Y + TileSize > tile.Top;
         _canPrint = _printableFloor.Contains(tile.Location) && !overlapsPlayer &&
                     !_boxes.Exists(box => tile.Intersects(TileBounds(box.Position)));
-        if (_canPrint && mouse.WasButtonJustPressed(MouseButton.Left))
+        if (_canPrint && (keyboard.WasKeyJustPressed(Keys.Enter) || gamePad.WasButtonJustPressed(Buttons.B)))
         {
             _boxes.Add(_printBox(tile.Location));
             _canPrint = false;
@@ -147,10 +170,13 @@ public class LevelScene : Scene
 
     public override void Draw(GameTime gameTime)
     {
-        Core.GraphicsDevice.Clear(Color.Black);
+        Core.GraphicsDevice.Clear(new Color(17, 22, 33));
         var batch = Core.SpriteBatch;
+        var viewport = Core.GraphicsDevice.Viewport;
+        var playArea = new Viewport(0, 0, viewport.Width, viewport.Height - ControlHints.Height(viewport));
+        Core.GraphicsDevice.Viewport = playArea;
         batch.Begin(samplerState: SamplerState.PointClamp,
-            transformMatrix: GetCameraTransform(Core.GraphicsDevice.Viewport));
+            transformMatrix: GetCameraTransform(playArea));
 
         foreach (var tile in _elements["Floor"])
             batch.Draw(_floor, tile.Position, Color.White);
@@ -168,9 +194,17 @@ public class LevelScene : Scene
         foreach (var box in _boxes)
             batch.Draw(_pixel, TileBounds(box.Position), box.Tint);
         batch.Draw(_pixel, _player.Position, null, Color.DeepSkyBlue, 0f, Vector2.Zero, TileSize, SpriteEffects.None, 0f);
-        if (_preview is Rectangle preview)
-            batch.Draw(_pixel, preview, (_canPrint ? Color.Orange : Color.Red) * 0.55f);
+        var cursor = TileBounds(_cursorPosition);
+        if (_printBox != null)
+            batch.Draw(_pixel, cursor, (_canPrint ? Color.Orange : Color.Red) * 0.55f);
+        batch.Draw(_pixel, new Rectangle(cursor.Left, cursor.Top, TileSize, 1), Color.White);
+        batch.Draw(_pixel, new Rectangle(cursor.Left, cursor.Bottom - 1, TileSize, 1), Color.White);
+        batch.Draw(_pixel, new Rectangle(cursor.Left, cursor.Top, 1, TileSize), Color.White);
+        batch.Draw(_pixel, new Rectangle(cursor.Right - 1, cursor.Top, 1, TileSize), Color.White);
         batch.End();
+
+        Core.GraphicsDevice.Viewport = viewport;
+        _controlHints.Draw(viewport);
     }
 
     private void DrawMarkers(string elementClass, Color color)
@@ -184,6 +218,7 @@ public class LevelScene : Scene
 
     public override void UnloadContent()
     {
+        _controlHints?.Dispose();
         _pixel?.Dispose();
         base.UnloadContent();
     }

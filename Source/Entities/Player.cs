@@ -18,12 +18,17 @@ public class Player
         Position = spawn;
     }
 
-    public void Update(KeyboardInfo keyboard, float elapsedSeconds, int tileSize, Point mapSize, IReadOnlySet<Point> walls, IReadOnlyList<Box> boxes)
+    public void Update(KeyboardInfo keyboard, float elapsedSeconds, int tileSize, Point mapSize, IReadOnlySet<Point> walls, IReadOnlyList<Box> boxes, Point stickDirection = default)
     {
         int x = (keyboard.IsKeyDown(Keys.D) ? 1 : 0) - (keyboard.IsKeyDown(Keys.A) ? 1 : 0);
         int y = (keyboard.IsKeyDown(Keys.S) ? 1 : 0) - (keyboard.IsKeyDown(Keys.W) ? 1 : 0);
         if (x == 0 && y == 0)
-            return;
+        {
+            x = stickDirection.X;
+            y = stickDirection.Y;
+            if (x == 0 && y == 0)
+                return;
+        }
 
         if (keyboard.WasKeyJustPressed(Keys.A) || keyboard.WasKeyJustPressed(Keys.D))
             _preferHorizontal = true;

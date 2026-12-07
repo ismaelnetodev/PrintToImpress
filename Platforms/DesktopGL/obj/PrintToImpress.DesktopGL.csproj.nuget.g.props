@@ -12,4 +12,7 @@
   <ItemGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
     <SourceRoot Include="/home/ineto/.nuget/packages/" />
   </ItemGroup>
+  <ImportGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
+    <Import Project="$(NuGetPackageRoot)flatredball.gumcommon/2026.12.2.1/buildTransitive/FlatRedBall.GumCommon.props" Condition="Exists('$(NuGetPackageRoot)flatredball.gumcommon/2026.12.2.1/buildTransitive/FlatRedBall.GumCommon.props')" />
+  </ImportGroup>
 </Project>

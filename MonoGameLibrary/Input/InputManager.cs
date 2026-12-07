@@ -1,4 +1,5 @@
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
 
 namespace MonoGameLibrary.Input;
 
@@ -19,6 +20,9 @@ public class InputManager
     /// </summary>
     public GamePadInfo[] GamePads { get; private set; }
 
+    public GamePadInfo ActiveGamePad { get; private set; }
+    public bool UsingGamePad { get; private set; }
+
     /// <summary>
     /// Creates a new InputManager.
     /// </summary>
@@ -33,6 +37,7 @@ public class InputManager
         {
             GamePads[i] = new GamePadInfo((PlayerIndex)i);
         }
+        ActiveGamePad = GamePads[0];
     }
 
     /// <summary>
@@ -46,7 +51,32 @@ public class InputManager
 
         for (int i = 0; i < 4; i++)
         {
-            GamePads[i].Update(gameTime);
+            var pad = GamePads[i];
+            pad.Update(gameTime);
+            if (pad.IsConnected && HasGameplayInput(pad))
+            {
+                ActiveGamePad = pad;
+                UsingGamePad = true;
+            }
         }
+
+        if (!ActiveGamePad.IsConnected ||
+            (Keyboard.CurrentState != Keyboard.PreviousState && Keyboard.CurrentState.GetPressedKeyCount() > 0))
+            UsingGamePad = false;
+    }
+
+    private static bool HasGameplayInput(GamePadInfo pad)
+    {
+        bool StickMoved(Vector2 current, Vector2 previous)
+        {
+            var direction = GamePadInfo.CardinalDirection(current);
+            return direction != Point.Zero && direction != GamePadInfo.CardinalDirection(previous);
+        }
+
+        return pad.WasButtonJustPressed(Buttons.A) || pad.WasButtonJustPressed(Buttons.B) ||
+               pad.WasButtonJustPressed(Buttons.DPadUp) || pad.WasButtonJustPressed(Buttons.DPadDown) ||
+               pad.WasButtonJustPressed(Buttons.Start) ||
+               StickMoved(pad.LeftThumbStick, pad.PreviousState.ThumbSticks.Left) ||
+               StickMoved(pad.RightThumbStick, pad.PreviousState.ThumbSticks.Right);
     }
 }

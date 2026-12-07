@@ -38,6 +38,16 @@ public class GamePadInfo
     /// </summary>
     public Vector2 RightThumbStick => CurrentState.ThumbSticks.Right;
 
+    public static Point CardinalDirection(Vector2 stick)
+    {
+        if (Math.Max(Math.Abs(stick.X), Math.Abs(stick.Y)) < 0.45f)
+            return Point.Zero;
+
+        return Math.Abs(stick.X) > Math.Abs(stick.Y)
+            ? new Point(Math.Sign(stick.X), 0)
+            : new Point(0, -Math.Sign(stick.Y));
+    }
+
     /// <summary>
     /// Gets the value of the left trigger of this gamepad.
     /// </summary>
