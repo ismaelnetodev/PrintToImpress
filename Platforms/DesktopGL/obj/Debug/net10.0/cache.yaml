@@ -1,0 +1,102 @@
+Content/Levels/maps/teste.tmx:
+  contentRoot: Content
+  shouldBuild: false
+  importer: 
+  processor: 
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Levels/maps/teste.tmx: 2026-12-06T18:47:53.6980337Z
+  outputs:
+    Content/Levels/maps/teste.tmx: 2026-12-06T18:47:53.6980337Z
+Content/Levels/tilesets/floor.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Levels/tilesets/floor.png: 2026-12-05T20:31:47.9002599Z
+  outputs:
+    Content/Levels/tilesets/floor.xnb: 2026-12-06T00:38:25.5627474Z
+Content/Levels/tilesets/wall2.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Levels/tilesets/wall2.png: 2026-12-05T20:09:24.7685948Z
+  outputs:
+    Content/Levels/tilesets/wall2.xnb: 2026-12-06T00:38:25.6471112Z
+Content/Tiles/floor.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Tiles/floor.png: 2026-12-05T20:31:47.9002599Z
+  outputs:
+    Content/Tiles/floor.xnb: 2026-12-06T18:31:34.5153877Z
+Content/Tiles/wall2.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Tiles/wall2.png: 2026-12-05T20:09:24.7685948Z
+  outputs:
+    Content/Tiles/wall2.xnb: 2026-12-06T18:31:34.5515152Z
+Content/Levels/maps/level02.tmx:
+  contentRoot: Content
+  shouldBuild: false
+  importer: 
+  processor: 
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Levels/maps/level02.tmx: 2026-12-07T14:07:42.7273083Z
+  outputs:
+    Content/Levels/maps/level02.tmx: 2026-12-07T14:07:42.7273083Z
