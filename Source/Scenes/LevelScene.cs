@@ -8,6 +8,7 @@ using MonoGameLibrary;
 using MonoGameLibrary.Graphics;
 using MonoGameLibrary.Input;
 using MonoGameLibrary.Scenes;
+using PrintToImpress.Effects;
 using PrintToImpress.Entities;
 using PrintToImpress.UI;
 
@@ -16,6 +17,7 @@ namespace PrintToImpress.Scenes;
 public class LevelScene : Scene
 {
     private const int TileSize = 16;
+    private const float ExitRevealDuration = 0.35f;
     private readonly string _mapPath;
     private Point _mapSize;
     private int _zoomPercent;
@@ -25,19 +27,24 @@ public class LevelScene : Scene
     private HashSet<Point> _wallsWithClosedExits;
     private HashSet<Point> _switchPositions;
     private bool _exitOpen;
+    private float _exitRevealProgress;
     private bool _completed;
     public event Action Completed;
     public event Action RestartRequested;
+    public event Action MainMenuRequested;
+    private MenuPanel _pauseMenu;
     private List<Box> _boxes;
     private HashSet<Point> _printableFloor;
     private Func<Point, Box> _printBox;
-    private Point _cursorPosition;
-    private Point _lastCursorDirection;
-    private float _repeatDelay;
+    private readonly ScannerEffect _scannerEffect = new();
+    private readonly Dictionary<Box, PrintEffect> _printEffects = new();
+    private Point _aimDirection;
+    private Rectangle? _aimTile;
     private bool _canPrint;
     private ControlHints _controlHints;
     private Texture2D _floor;
     private Texture2D _walls;
+    private Texture2D _exitPortal;
     private Texture2D _pixel;
 
     public LevelScene(string mapPath, int zoomPercent = 80)
@@ -50,8 +57,6 @@ public class LevelScene : Scene
     {
         _elements = Tilemap.LoadElements(Content, _mapPath, out _mapSize).ToLookup(element => element.Class);
         _player = new Player(_elements["PlayerSpawn"].Single().Position);
-        var spawn = (_player.Position + new Vector2(TileSize / 2f)).ToPoint();
-        _cursorPosition = new Point(spawn.X / TileSize * TileSize, spawn.Y / TileSize * TileSize);
         _wallPositions = _elements["Wall"].Select(tile => tile.Position.ToPoint()).ToHashSet();
         _boxes = _elements["Box"].Select(tile => new Box(tile.Position.ToPoint(), Color.Orange)).ToList();
         _switchPositions = _elements["Switch"].Select(tile => tile.Position.ToPoint()).ToHashSet();
@@ -66,6 +71,7 @@ public class LevelScene : Scene
         _controlHints = new ControlHints(Content);
         _floor = Content.Load<Texture2D>("Tiles/floor");
         _walls = Content.Load<Texture2D>("Tiles/wall2");
+        _exitPortal = Content.Load<Texture2D>("Tiles/exit-portal");
         _pixel = new Texture2D(Core.GraphicsDevice, 1, 1);
         _pixel.SetData(new[] { Color.White });
     }
@@ -78,7 +84,26 @@ public class LevelScene : Scene
         var keyboard = Core.Input.Keyboard;
         _controlHints.Update(Core.Input);
         var gamePad = Core.Input.ActiveGamePad;
-        if (keyboard.WasKeyJustPressed(Keys.R) || gamePad.WasButtonJustPressed(Buttons.Start))
+        if (keyboard.WasKeyJustPressed(Keys.Escape) || gamePad.WasButtonJustPressed(Buttons.Start))
+        {
+            if (_pauseMenu == null)
+            {
+                _controlHints.Visible = false;
+                _pauseMenu = new MenuPanel(Content, "Pausa",
+                    ("Continuar", Resume),
+                    ("Reiniciar fase", () => RestartRequested?.Invoke()),
+                    ("Voltar ao menu inicial", () => MainMenuRequested?.Invoke()));
+            }
+            else
+                Resume();
+            return;
+        }
+        if (_pauseMenu != null)
+        {
+            _pauseMenu.Update();
+            return;
+        }
+        if (keyboard.WasKeyJustPressed(Keys.R))
         {
             RestartRequested?.Invoke();
             return;
@@ -94,6 +119,9 @@ public class LevelScene : Scene
             _zoomPercent = Math.Max(10, _zoomPercent - 10);
 
         UpdateExitState();
+        _exitRevealProgress = _exitOpen
+            ? Math.Min(1f, _exitRevealProgress + elapsedSeconds / ExitRevealDuration)
+            : 0f;
         if (_exitOpen)
         {
             var center = (_player.Position + new Vector2(TileSize / 2f)).ToPoint();
@@ -108,7 +136,22 @@ public class LevelScene : Scene
             }
         }
 
-        UpdateScanner(keyboard, gamePad, elapsedSeconds);
+        _scannerEffect.Update(elapsedSeconds);
+        foreach (var (box, effect) in _printEffects)
+        {
+            effect.Update(elapsedSeconds);
+            if (effect.IsFinished)
+                _printEffects.Remove(box);
+        }
+
+        UpdateScanner(keyboard, gamePad);
+    }
+
+    private void Resume()
+    {
+        _pauseMenu.Dispose();
+        _pauseMenu = null;
+        _controlHints.Visible = true;
     }
 
     private void UpdateExitState()
@@ -118,43 +161,57 @@ public class LevelScene : Scene
 
     private static Rectangle TileBounds(Point position) => new Rectangle(position.X, position.Y, TileSize, TileSize);
 
-    private void UpdateScanner(KeyboardInfo keyboard, GamePadInfo gamePad, float elapsedSeconds)
+    private void UpdateScanner(KeyboardInfo keyboard, GamePadInfo gamePad)
     {
-        int x = (keyboard.IsKeyDown(Keys.Right) ? 1 : 0) - (keyboard.IsKeyDown(Keys.Left) ? 1 : 0);
-        int y = (keyboard.IsKeyDown(Keys.Down) ? 1 : 0) - (keyboard.IsKeyDown(Keys.Up) ? 1 : 0);
+        bool right = keyboard.IsKeyDown(Keys.Right) || gamePad.IsButtonDown(Buttons.DPadRight);
+        bool left = keyboard.IsKeyDown(Keys.Left) || gamePad.IsButtonDown(Buttons.DPadLeft);
+        bool down = keyboard.IsKeyDown(Keys.Down) || gamePad.IsButtonDown(Buttons.DPadDown);
+        bool up = keyboard.IsKeyDown(Keys.Up) || gamePad.IsButtonDown(Buttons.DPadUp);
+        int x = (right ? 1 : 0) - (left ? 1 : 0);
+        int y = (down ? 1 : 0) - (up ? 1 : 0);
         var direction = x != 0 ? new Point(x, 0) : new Point(0, y);
         if (direction == Point.Zero)
             direction = GamePadInfo.CardinalDirection(gamePad.RightThumbStick);
+        if (direction != Point.Zero)
+            _aimDirection = direction;
 
-        _repeatDelay -= elapsedSeconds;
-        bool changedDirection = direction != _lastCursorDirection;
-        if (direction != Point.Zero && (changedDirection || _repeatDelay <= 0))
-        {
-            _cursorPosition.X = Math.Clamp(_cursorPosition.X + direction.X * TileSize, 0, _mapSize.X - TileSize);
-            _cursorPosition.Y = Math.Clamp(_cursorPosition.Y + direction.Y * TileSize, 0, _mapSize.Y - TileSize);
-            _repeatDelay = changedDirection ? 0.30f : 0.12f;
-        }
-        _lastCursorDirection = direction;
+        _aimTile = null;
+        _canPrint = false;
+        if (_aimDirection == Point.Zero)
+            return;
 
-        var tile = TileBounds(_cursorPosition);
+        var player = _player.Position;
+        var center = (player + new Vector2(TileSize / 2f)).ToPoint();
+        var target = new Point(
+            (center.X / TileSize + _aimDirection.X) * TileSize,
+            (center.Y / TileSize + _aimDirection.Y) * TileSize);
+        var tile = TileBounds(target);
+        if (!new Rectangle(Point.Zero, _mapSize).Contains(tile))
+            return;
+
+        _aimTile = tile;
         if (keyboard.WasKeyJustPressed(Keys.E) || gamePad.WasButtonJustPressed(Buttons.A))
         {
             var source = _boxes.Find(box => TileBounds(box.Position).Contains(tile.Center));
             if (source != null)
+            {
                 _printBox = source.Scan();
+                _scannerEffect.Start(source);
+            }
         }
 
         if (_printBox == null)
             return;
 
-        var player = _player.Position;
         bool overlapsPlayer = player.X < tile.Right && player.X + TileSize > tile.Left &&
                               player.Y < tile.Bottom && player.Y + TileSize > tile.Top;
         _canPrint = _printableFloor.Contains(tile.Location) && !overlapsPlayer &&
                     !_boxes.Exists(box => tile.Intersects(TileBounds(box.Position)));
         if (_canPrint && (keyboard.WasKeyJustPressed(Keys.Enter) || gamePad.WasButtonJustPressed(Buttons.B)))
         {
-            _boxes.Add(_printBox(tile.Location));
+            var printed = _printBox(tile.Location);
+            _boxes.Add(printed);
+            _printEffects.Add(printed, new PrintEffect());
             _canPrint = false;
         }
     }
@@ -170,6 +227,11 @@ public class LevelScene : Scene
 
     public override void Draw(GameTime gameTime)
     {
+        if (_pauseMenu != null)
+        {
+            _pauseMenu.Draw();
+            return;
+        }
         Core.GraphicsDevice.Clear(new Color(17, 22, 33));
         var batch = Core.SpriteBatch;
         var viewport = Core.GraphicsDevice.Viewport;
@@ -190,21 +252,51 @@ public class LevelScene : Scene
         }
 
         DrawMarkers("Switch", Color.Yellow);
-        DrawMarkers("Exit", _exitOpen ? Color.LimeGreen : Color.Firebrick);
+        DrawExitPortals();
+        bool aimingAtPrint = false;
         foreach (var box in _boxes)
-            batch.Draw(_pixel, TileBounds(box.Position), box.Tint);
+        {
+            var bounds = TileBounds(box.Position);
+            if (_printEffects.TryGetValue(box, out var effect))
+            {
+                effect.Draw(batch, _pixel, bounds, box.Tint);
+                aimingAtPrint |= _aimTile is Rectangle aim && bounds.Contains(aim.Center);
+            }
+            else
+                batch.Draw(_pixel, bounds, box.Tint);
+        }
         batch.Draw(_pixel, _player.Position, null, Color.DeepSkyBlue, 0f, Vector2.Zero, TileSize, SpriteEffects.None, 0f);
-        var cursor = TileBounds(_cursorPosition);
-        if (_printBox != null)
-            batch.Draw(_pixel, cursor, (_canPrint ? Color.Orange : Color.Red) * 0.55f);
-        batch.Draw(_pixel, new Rectangle(cursor.Left, cursor.Top, TileSize, 1), Color.White);
-        batch.Draw(_pixel, new Rectangle(cursor.Left, cursor.Bottom - 1, TileSize, 1), Color.White);
-        batch.Draw(_pixel, new Rectangle(cursor.Left, cursor.Top, 1, TileSize), Color.White);
-        batch.Draw(_pixel, new Rectangle(cursor.Right - 1, cursor.Top, 1, TileSize), Color.White);
+        if (_aimTile is Rectangle cursor && !aimingAtPrint && !_scannerEffect.IsOver(cursor))
+        {
+            if (_printBox != null)
+                batch.Draw(_pixel, cursor, (_canPrint ? Color.Orange : Color.Red) * 0.55f);
+            batch.Draw(_pixel, new Rectangle(cursor.Left, cursor.Top, TileSize, 1), Color.White);
+            batch.Draw(_pixel, new Rectangle(cursor.Left, cursor.Bottom - 1, TileSize, 1), Color.White);
+            batch.Draw(_pixel, new Rectangle(cursor.Left, cursor.Top, 1, TileSize), Color.White);
+            batch.Draw(_pixel, new Rectangle(cursor.Right - 1, cursor.Top, 1, TileSize), Color.White);
+        }
+        _scannerEffect.Draw(batch, _pixel, TileSize);
         batch.End();
 
         Core.GraphicsDevice.Viewport = viewport;
         _controlHints.Draw(viewport);
+    }
+
+    private void DrawExitPortals()
+    {
+        if (_exitRevealProgress <= 0f)
+            return;
+
+        float scale = MathHelper.SmoothStep(0f, 1f, _exitRevealProgress);
+        int halfSize = Math.Max(1, (int)MathF.Round(scale * (TileSize / 2)));
+        int inset = TileSize / 2 - halfSize;
+        var tint = Color.White * _exitRevealProgress;
+        foreach (var exit in _elements["Exit"])
+        {
+            var bounds = TileBounds(exit.Position.ToPoint());
+            bounds.Inflate(-inset, -inset);
+            Core.SpriteBatch.Draw(_exitPortal, bounds, tint);
+        }
     }
 
     private void DrawMarkers(string elementClass, Color color)
@@ -218,6 +310,7 @@ public class LevelScene : Scene
 
     public override void UnloadContent()
     {
+        _pauseMenu?.Dispose();
         _controlHints?.Dispose();
         _pixel?.Dispose();
         base.UnloadContent();

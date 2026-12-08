@@ -75,6 +75,7 @@ public class InputManager
 
         return pad.WasButtonJustPressed(Buttons.A) || pad.WasButtonJustPressed(Buttons.B) ||
                pad.WasButtonJustPressed(Buttons.DPadUp) || pad.WasButtonJustPressed(Buttons.DPadDown) ||
+               pad.WasButtonJustPressed(Buttons.DPadLeft) || pad.WasButtonJustPressed(Buttons.DPadRight) ||
                pad.WasButtonJustPressed(Buttons.Start) ||
                StickMoved(pad.LeftThumbStick, pad.PreviousState.ThumbSticks.Left) ||
                StickMoved(pad.RightThumbStick, pad.PreviousState.ThumbSticks.Right);

@@ -11,6 +11,7 @@ public class Game1 : Core
 
     public Game1() : base("Print to Impress", 1280, 720, fullScreen: false)
     {
+        ExitOnEscape = false;
         Window.AllowUserResizing = true;
     }
 
@@ -19,12 +20,19 @@ public class Game1 : Core
         base.Initialize();
         GumService.Default.Initialize(this, Gum.Forms.DefaultVisualsVersion.V3);
         GumService.Default.EnableExpandToWindow();
+        ShowMainMenu();
+    }
+
+    private void ShowMainMenu()
+    {
+        _levelIndex = 0;
         ChangeScene(new MainMenuScene(LoadCurrentLevel, Exit));
     }
 
     private void LoadCurrentLevel()
     {
         var level = new LevelScene(LevelMaps[_levelIndex], zoomPercent: 100);
+        level.MainMenuRequested += ShowMainMenu;
         level.Completed += AdvanceLevel;
         level.RestartRequested += LoadCurrentLevel;
         ChangeScene(level);

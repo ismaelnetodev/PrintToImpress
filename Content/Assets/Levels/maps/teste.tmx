@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="24" height="13" tilewidth="16" tileheight="16" infinite="0" nextlayerid="6" nextobjectid="28">
  <tileset firstgid="1" name="wall2" tilewidth="16" tileheight="16" tilecount="9" columns="3">
-  <image source="../../../../../../../Mapas_Tiled/tilesets/wall2.png" width="48" height="48"/>
+  <image source="../../Tiles/wall2.png" width="48" height="48"/>
   <tile id="0" type="Wall">
    <properties>
     <property name="Solid" type="bool" value="true"/>
@@ -49,7 +49,7 @@
   </tile>
  </tileset>
  <tileset firstgid="10" name="floor" tilewidth="16" tileheight="16" tilecount="1" columns="1">
-  <image source="../../../../../../../Mapas_Tiled/tilesets/floor.png" width="16" height="16"/>
+  <image source="../../Tiles/floor.png" width="16" height="16"/>
   <tile id="0" type="Floor">
    <properties>
     <property name="Solid" type="bool" value="false"/>

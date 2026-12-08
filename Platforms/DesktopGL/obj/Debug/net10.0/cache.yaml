@@ -6,9 +6,9 @@ Content/Levels/maps/teste.tmx:
   compressContent: false
   graphicsProfile: HiDef
   dependencies:
-    Levels/maps/teste.tmx: 2026-12-06T18:47:53.6980337Z
+    Levels/maps/teste.tmx: 2026-12-07T23:30:33.7345394Z
   outputs:
-    Content/Levels/maps/teste.tmx: 2026-12-06T18:47:53.6980337Z
+    Content/Levels/maps/teste.tmx: 2026-12-07T23:30:33.7345394Z
 Content/Levels/tilesets/floor.xnb:
   contentRoot: Content
   shouldBuild: true
@@ -66,9 +66,9 @@ Content/Tiles/floor.xnb:
   compressContent: false
   graphicsProfile: HiDef
   dependencies:
-    Tiles/floor.png: 2026-12-05T20:31:47.9002599Z
+    Tiles/floor.png: 2026-12-07T23:30:33.7337458Z
   outputs:
-    Content/Tiles/floor.xnb: 2026-12-06T18:31:34.5153877Z
+    Content/Tiles/floor.xnb: 2026-12-07T23:30:34.6787375Z
 Content/Tiles/wall2.xnb:
   contentRoot: Content
   shouldBuild: true
@@ -86,9 +86,9 @@ Content/Tiles/wall2.xnb:
   compressContent: false
   graphicsProfile: HiDef
   dependencies:
-    Tiles/wall2.png: 2026-12-05T20:09:24.7685948Z
+    Tiles/wall2.png: 2026-12-07T23:30:33.7344212Z
   outputs:
-    Content/Tiles/wall2.xnb: 2026-12-06T18:31:34.5515152Z
+    Content/Tiles/wall2.xnb: 2026-12-07T23:30:34.7197407Z
 Content/Levels/maps/level02.tmx:
   contentRoot: Content
   shouldBuild: false
@@ -117,9 +117,9 @@ Content/UI/controls.xnb:
   compressContent: false
   graphicsProfile: HiDef
   dependencies:
-    UI/controls.png: 2026-12-07T14:49:59.5094499Z
+    UI/controls.png: 2026-12-07T23:27:18.1568603Z
   outputs:
-    Content/UI/controls.xnb: 2026-12-07T14:50:00.4404627Z
+    Content/UI/controls.xnb: 2026-12-07T23:27:20.5460010Z
 Content/UI/control-panel.xnb:
   contentRoot: Content
   shouldBuild: true
@@ -202,3 +202,43 @@ Content/UI/BoldPixels-license.txt:
     UI/BoldPixels-license.txt: 2026-12-07T21:05:41.8504414Z
   outputs:
     Content/UI/BoldPixels-license.txt: 2026-12-07T21:05:41.8504414Z
+Content/Tiles/exit-door.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Tiles/exit-door.png: 2026-12-07T23:43:41.1953868Z
+  outputs:
+    Content/Tiles/exit-door.xnb: 2026-12-07T23:43:42.1603996Z
+Content/Tiles/exit-portal.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Tiles/exit-portal.png: 2026-12-07T23:52:58.0849086Z
+  outputs:
+    Content/Tiles/exit-portal.xnb: 2026-12-07T23:59:17.4702165Z

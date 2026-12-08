@@ -14,7 +14,7 @@ namespace PrintToImpress.UI;
 
 internal sealed class ControlHints : IDisposable
 {
-    private static readonly string[] Actions = ["Mover", "Mirar", "Escanear", "Imprimir", "Reiniciar", "Zoom"];
+    private static readonly string[] Actions = ["Mover", "Mirar", "Escanear", "Imprimir", "Pausar", "Zoom"];
     private static readonly string[] Devices = ["Teclado", "Xbox", "PlayStation", "Switch"];
     private readonly ContainerRuntime _root = new();
     private readonly NineSliceRuntime _panel;
@@ -143,6 +143,8 @@ internal sealed class ControlHints : IDisposable
             Place(label, center - cell / 2, y + 17 * scale, cell, 17 * scale);
         }
     }
+
+    public bool Visible { set => _root.Visible = value; }
 
     public void Dispose() => _root.Parent = null;
 }
