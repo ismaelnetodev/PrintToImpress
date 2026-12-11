@@ -1,5 +1,6 @@
 using System;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using MonoGameLibrary;
 using MonoGameLibrary.Scenes;
@@ -12,7 +13,10 @@ internal sealed class MainMenuScene(Action play, Action quit) : Scene
     private MenuPanel _menu;
 
     public override void LoadContent() =>
-        _menu = new MenuPanel(Content, "Print to Impress", ("Jogar", play), ("Sair", quit));
+        _menu = new MenuPanel(Content, Content.Load<Texture2D>("UI/print-to-impress-logo"), showVolume: true,
+            credit: "Desenvolvido por Ismael",
+            new MenuOption("Jogar", play),
+            new MenuOption("Sair", quit));
 
     public override void Update(GameTime gameTime)
     {
@@ -22,7 +26,7 @@ internal sealed class MainMenuScene(Action play, Action quit) : Scene
             _menu.Update();
     }
 
-    public override void Draw(GameTime gameTime) => _menu.Draw();
+    public override void Draw(GameTime gameTime) => _menu.Draw(gameTime);
 
     public override void UnloadContent()
     {

@@ -1,18 +1,22 @@
-using System;
 using Microsoft.Xna.Framework;
+using MonoGameLibrary.Graphics;
 
 namespace PrintToImpress.Entities;
 
-public sealed class Box(Point position, Color tint) : ICopyable<Box>
+public sealed class Box(Vector2 position, Color tint, Sprite sprite) : CopyableObject(position, tint, sprite)
 {
-    public Point Position { get; private set; } = position;
-    public Color Tint { get; } = tint;
+    internal bool IsPrintingBridge { get; set; }
 
-    public void MoveTo(Point destination) => Position = destination;
+    public void MoveTo(Vector2 destination) => Position = destination;
 
-    public Func<Point, Box> Scan()
+    public override ScannedObject<CopyableObject> Scan()
     {
         Color tint = Tint;
-        return position => new Box(position, tint);
+        var sprite = Sprite;
+        return new ScannedObject<CopyableObject>(sprite, position => new Box(position.ToVector2(), tint, sprite))
+        {
+            CanPrintInGap = true,
+            CanPrintOnSwitch = true
+        };
     }
 }

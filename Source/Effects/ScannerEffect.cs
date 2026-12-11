@@ -1,26 +1,51 @@
 using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MonoGame.Extended;
+using MonoGame.Extended.Graphics;
+using MonoGame.Extended.Particles;
+using MonoGame.Extended.Particles.Data;
+using MonoGame.Extended.Particles.Modifiers;
+using MonoGame.Extended.Particles.Profiles;
 using PrintToImpress.Entities;
 using static PrintToImpress.Effects.FabricationLight;
 
 namespace PrintToImpress.Effects;
 
-internal sealed class ScannerEffect
+internal sealed class ScannerEffect : IDisposable
 {
     private const float SweepDuration = 0.27f;
     private const float ConfirmDuration = 0.18f;
     private static readonly Color CasingShade = new(12, 23, 36);
-    private static readonly Point[] SparkDirections =
-    [
-        new(-1, -1), new(1, -1), new(-1, 1), new(1, 1),
-        new(-1, 0), new(1, 0), new(0, -1), new(0, 1)
-    ];
-
-    private Box _source;
+    private readonly int _tileSize;
+    private readonly ParticleEmitter _confirmationBurst;
+    private CopyableObject _source;
     private float _elapsed;
 
-    public void Start(Box source)
+    public bool HasParticles => _confirmationBurst.ActiveParticles > 0;
+
+    public ScannerEffect(Texture2D pixel, int tileSize)
+    {
+        _tileSize = tileSize;
+        _confirmationBurst = new ParticleEmitter(14)
+        {
+            TextureRegion = new Texture2DRegion(pixel),
+            Profile = Profile.Ring(tileSize * 0.62f, CircleRadiation.Out),
+            LifeSpan = 0.20f,
+            Parameters = new ParticleReleaseParameters
+            {
+                Quantity = new ParticleInt32Parameter(10, 14),
+                Speed = new ParticleFloatParameter(24f, 37f),
+                Color = ToParticleColor(Cyan),
+                Opacity = new ParticleFloatParameter(1f),
+                Scale = new ParticleVector2Parameter(new Vector2(1f), new Vector2(1.6f)) { Uniform = true },
+                Rotation = new ParticleFloatParameter(0f)
+            },
+            Modifiers = { new OpacityFastFadeModifier() }
+        };
+    }
+
+    public void Start(CopyableObject source)
     {
         _source = source;
         _elapsed = 0f;
@@ -28,76 +53,81 @@ internal sealed class ScannerEffect
 
     public void Update(float elapsedSeconds)
     {
+        _confirmationBurst.Update(elapsedSeconds);
         if (_source == null)
             return;
 
+        float previousElapsed = _elapsed;
         _elapsed += elapsedSeconds;
+        if (previousElapsed < SweepDuration && _elapsed >= SweepDuration)
+            _confirmationBurst.Trigger(_source.GetBounds(_tileSize).Center);
+
         if (_elapsed >= SweepDuration + ConfirmDuration)
             _source = null;
     }
 
-    public bool IsOver(Rectangle tile) =>
-        _source != null && tile.Contains(_source.Position + new Point(tile.Width / 2, tile.Height / 2));
+    public bool IsScanning(CopyableObject source) => _source == source;
 
-    public void Draw(SpriteBatch batch, Texture2D pixel, int tileSize)
+    public void StopScanning(CopyableObject source)
+    {
+        if (_source == source)
+            _source = null;
+    }
+
+    public void Draw(SpriteBatch batch, Texture2D pixel)
     {
         if (_source == null)
             return;
 
-        var bounds = new Rectangle(_source.Position, new Point(tileSize, tileSize));
+        var bounds = _source.GetBounds(_tileSize);
         if (_elapsed < SweepDuration)
             DrawSweep(batch, pixel, bounds, _elapsed / SweepDuration);
         else
             DrawConfirmation(batch, pixel, bounds, (_elapsed - SweepDuration) / ConfirmDuration);
     }
 
-    private static void DrawSweep(SpriteBatch batch, Texture2D pixel, Rectangle bounds, float progress)
-    {
-        int beamY = bounds.Top + (int)MathF.Round(progress * (bounds.Height - 1));
-        batch.Draw(pixel, bounds, CasingShade * 0.48f);
-        var scanned = new Rectangle(bounds.Left, bounds.Top, bounds.Width, beamY - bounds.Top + 1);
-        batch.Draw(pixel, scanned, Cyan * 0.24f);
+    public void DrawParticles(SpriteBatch batch) => batch.Draw(_confirmationBurst);
 
-        int trailTop = Math.Max(bounds.Top, beamY - 4);
-        batch.Draw(pixel, new Rectangle(bounds.Left, trailTop, bounds.Width, beamY - trailTop + 1), Cyan * 0.26f);
+    private static void DrawSweep(SpriteBatch batch, Texture2D pixel, RectangleF bounds, float progress)
+    {
+        float beamY = bounds.Top + MathF.Round(progress * (bounds.Height - 1));
+        DrawRectangle(batch, pixel, bounds, CasingShade * 0.48f);
+        var scanned = new RectangleF(bounds.Left, bounds.Top, bounds.Width, beamY - bounds.Top + 1);
+        DrawRectangle(batch, pixel, scanned, Cyan * 0.24f);
+
+        float trailTop = Math.Max(bounds.Top, beamY - 4);
+        DrawRectangle(batch, pixel, new RectangleF(bounds.Left, trailTop, bounds.Width, beamY - trailTop + 1), Cyan * 0.26f);
         DrawBeam(batch, pixel, bounds, beamY);
 
-        bounds.Inflate(2, 2);
-        DrawBrackets(batch, pixel, bounds, Cyan * 0.85f);
+        DrawBrackets(batch, pixel, bounds, 2f, Cyan * 0.85f);
     }
 
-    private static void DrawConfirmation(SpriteBatch batch, Texture2D pixel, Rectangle bounds, float progress)
+    private static void DrawConfirmation(SpriteBatch batch, Texture2D pixel, RectangleF bounds, float progress)
     {
         float fade = 1f - progress;
         float expansion = 1f - fade * fade;
-        batch.Draw(pixel, bounds, Cyan * (0.45f * fade));
-        batch.Draw(pixel, bounds, BrightCyan * (0.75f * fade * fade));
+        DrawRectangle(batch, pixel, bounds, Cyan * (0.45f * fade));
+        DrawRectangle(batch, pixel, bounds, BrightCyan * (0.75f * fade * fade));
 
-        var frame = bounds;
-        int spread = 2 + (int)MathF.Round(expansion * 5f);
-        frame.Inflate(spread, spread);
-        DrawBrackets(batch, pixel, frame, Cyan * fade);
-
-        foreach (Point direction in SparkDirections)
-        {
-            bool diagonal = direction.X != 0 && direction.Y != 0;
-            int distance = bounds.Width / 2 + 2 + (int)MathF.Round(expansion * (diagonal ? 4f : 8f));
-            var position = bounds.Center + new Point(direction.X * distance, direction.Y * distance);
-            batch.Draw(pixel, new Rectangle(position.X, position.Y, 1, 1), BrightCyan * fade);
-        }
+        float spread = 2f + MathF.Round(expansion * 5f);
+        DrawBrackets(batch, pixel, bounds, spread, Cyan * fade);
     }
 
-    private static void DrawBrackets(SpriteBatch batch, Texture2D pixel, Rectangle frame, Color color)
+    private static void DrawBrackets(SpriteBatch batch, Texture2D pixel, RectangleF bounds, float spread, Color color)
     {
         const int length = 4;
+        float top = bounds.Top - spread;
+        float bottom = bounds.Bottom + spread;
         for (int side = 0; side < 2; side++)
         {
-            int x = side == 0 ? frame.Left : frame.Right - 1;
-            int horizontalStart = side == 0 ? x : x - length + 1;
-            batch.Draw(pixel, new Rectangle(horizontalStart, frame.Top, length, 1), color);
-            batch.Draw(pixel, new Rectangle(horizontalStart, frame.Bottom - 1, length, 1), color);
-            batch.Draw(pixel, new Rectangle(x, frame.Top + 1, 1, length - 1), color);
-            batch.Draw(pixel, new Rectangle(x, frame.Bottom - length, 1, length - 1), color);
+            float x = side == 0 ? bounds.Left - spread : bounds.Right + spread - 1;
+            float horizontalStart = side == 0 ? x : x - length + 1;
+            DrawRectangle(batch, pixel, new RectangleF(horizontalStart, top, length, 1), color);
+            DrawRectangle(batch, pixel, new RectangleF(horizontalStart, bottom - 1, length, 1), color);
+            DrawRectangle(batch, pixel, new RectangleF(x, top + 1, 1, length - 1), color);
+            DrawRectangle(batch, pixel, new RectangleF(x, bottom - length, 1, length - 1), color);
         }
     }
+
+    public void Dispose() => _confirmationBurst.Dispose();
 }

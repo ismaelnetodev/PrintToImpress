@@ -10,11 +10,9 @@ public class AudioController : IDisposable
     // Tracks sound effect instances created so they can be paused, unpaused, and/or disposed.
     private readonly List<SoundEffectInstance> _activeSoundEffectInstances;
 
-    // Tracks the volume for song playback when muting and unmuting.
-    private float _previousSongVolume;
-
-    // Tracks the volume for sound effect playback when muting and unmuting.
-    private float _previousSoundEffectVolume;
+    private float _masterVolume = 1.0f;
+    private float _songVolume = MediaPlayer.Volume;
+    private float _soundEffectVolume = SoundEffect.MasterVolume;
 
     /// <summary>
     /// Gets a value that indicates if audio is muted.
@@ -22,7 +20,20 @@ public class AudioController : IDisposable
     public bool IsMuted { get; private set; }
 
     /// <summary>
-    /// Gets or Sets the global volume of songs.
+    /// Gets or sets the volume multiplier applied to music and sound effects.
+    /// </summary>
+    public float MasterVolume
+    {
+        get => _masterVolume;
+        set
+        {
+            _masterVolume = Math.Clamp(value, 0.0f, 1.0f);
+            ApplyVolumes();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the song volume before the master volume is applied.
     /// </summary>
     /// <remarks>
     /// If IsMuted is true, the getter will always return back 0.0f and the
@@ -37,7 +48,7 @@ public class AudioController : IDisposable
                 return 0.0f;
             }
 
-            return MediaPlayer.Volume;
+            return _songVolume;
         }
         set
         {
@@ -46,12 +57,13 @@ public class AudioController : IDisposable
                 return;
             }
 
-            MediaPlayer.Volume = Math.Clamp(value, 0.0f, 1.0f);
+            _songVolume = Math.Clamp(value, 0.0f, 1.0f);
+            MediaPlayer.Volume = _songVolume * _masterVolume;
         }
     }
 
     /// <summary>
-    /// Gets or Sets the global volume of sound effects.
+    /// Gets or sets the sound effect volume before the master volume is applied.
     /// </summary>
     /// <remarks>
     /// If IsMuted is true, the getter will always return back 0.0f and the
@@ -66,7 +78,7 @@ public class AudioController : IDisposable
                 return 0.0f;
             }
 
-            return SoundEffect.MasterVolume;
+            return _soundEffectVolume;
         }
         set
         {
@@ -75,7 +87,8 @@ public class AudioController : IDisposable
                 return;
             }
 
-            SoundEffect.MasterVolume = Math.Clamp(value, 0.0f, 1.0f);
+            _soundEffectVolume = Math.Clamp(value, 0.0f, 1.0f);
+            SoundEffect.MasterVolume = _soundEffectVolume * _masterVolume;
         }
     }
 
@@ -174,6 +187,11 @@ public class AudioController : IDisposable
     }
 
     /// <summary>
+    /// Stops the current song.
+    /// </summary>
+    public void StopSong() => MediaPlayer.Stop();
+
+    /// <summary>
     /// Pauses all audio.
     /// </summary>
     public void PauseAudio()
@@ -208,15 +226,8 @@ public class AudioController : IDisposable
     /// </summary>
     public void MuteAudio()
     {
-        // Store the volume so they can be restored during ResumeAudio
-        _previousSongVolume = MediaPlayer.Volume;
-        _previousSoundEffectVolume = SoundEffect.MasterVolume;
-
-        // Set all volumes to 0
-        MediaPlayer.Volume = 0.0f;
-        SoundEffect.MasterVolume = 0.0f;
-
         IsMuted = true;
+        ApplyVolumes();
     }
 
     /// <summary>
@@ -224,11 +235,15 @@ public class AudioController : IDisposable
     /// </summary>
     public void UnmuteAudio()
     {
-        // Restore the previous volume values
-        MediaPlayer.Volume = _previousSongVolume;
-        SoundEffect.MasterVolume = _previousSoundEffectVolume;
-
         IsMuted = false;
+        ApplyVolumes();
+    }
+
+    private void ApplyVolumes()
+    {
+        float gain = IsMuted ? 0.0f : _masterVolume;
+        MediaPlayer.Volume = _songVolume * gain;
+        SoundEffect.MasterVolume = _soundEffectVolume * gain;
     }
 
     /// <summary>
@@ -268,6 +283,7 @@ public class AudioController : IDisposable
 
         if (disposing)
         {
+            StopSong();
             foreach (SoundEffectInstance soundEffectInstance in _activeSoundEffectInstances)
             {
                 soundEffectInstance.Dispose();

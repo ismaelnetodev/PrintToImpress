@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 250 108" role="img" aria-labelledby="title description">
+  <title id="title">Print to Impress</title>
+  <desc id="description">Logo em duas linhas na fonte pixelada do jogo, com letras azul-claras e sombra azul-aço.</desc>
+  <metadata>
+    BoldPixels by YukiPixels (Yūki), https://yukipixels.itch.io/boldpixels
+    Bitmap glyphs converted to vector paths and arranged into a wordmark.
+    Lettering adaptation licensed under CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+  </metadata>
+  <defs>
+    <path id="print-to" fill-rule="evenodd"
+          d="M7 4V3H0V11H2V9H7V8H8V4Z
+             M2 7V5H6V7Z
+             M20 1H18V3H20Z
+             M11 4H9V11H11V7H13V6H15V4H12V5H11Z
+             M20 4H17V6H18V9H16V11H22V9H20Z
+             M33 3H31V4H30V6H31V10H32V11H36V9H33V6H35V4H33Z
+             M28 5V4H24V5H23V11H25V6H27V11H29V5Z
+             M46 3H44V4H43V6H44V10H45V11H49V9H46V6H48V4H46Z
+             M55 4H51V5H50V10H51V11H55V10H56V5H55Z
+             M52 6H54V9H52Z"/>
+    <path id="impress" fill-rule="evenodd"
+          d="M8 3H0V5H3V9H0V11H8V9H5V5H8Z
+             M10 5H9V11H11V6H12V10H14V6H15V11H17V5H16V4H10Z
+             M23 4H18V14H20V11H23V10H24V5H23Z
+             M20 9V6H22V9Z
+             M27 4H25V11H27V7H29V6H31V4H28V5H27Z
+             M32 5V10H33V11H38V9H34V8H38V5H37V4H33V5Z
+             M34 6H36V7H34Z
+             M45 4H40V5H39V7H40V8H42V9H39V11H44V10H45V8H44V7H42V6H45Z
+             M52 6V4H47V5H46V7H47V8H49V9H46V11H51V10H52V8H51V7H49V6Z"/>
+  </defs>
+
+  <g transform="translate(40 7) scale(3)">
+    <use xlink:href="#print-to" x="1" y="1" fill="#2A4164"/>
+    <use xlink:href="#print-to" fill="#DEECFA"/>
+  </g>
+  <g transform="translate(20 40) scale(4)">
+    <use xlink:href="#impress" x="1" y="1" fill="#35547D"/>
+    <use xlink:href="#impress" fill="#BCD8F4"/>
+  </g>
+</svg>

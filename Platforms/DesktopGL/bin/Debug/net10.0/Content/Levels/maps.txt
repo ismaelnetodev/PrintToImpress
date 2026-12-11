@@ -1,0 +1,7 @@
+Levels/maps/level01.tmx
+Levels/maps/level02.tmx
+Levels/maps/level03.tmx
+Levels/maps/level04.tmx
+Levels/maps/level05.tmx
+Levels/maps/level06.tmx
+Levels/maps/level07.tmx

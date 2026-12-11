@@ -1,0 +1,22 @@
+[
+  {
+    "asset_id": "5cef556f-b003-4d00-a825-e12e0eee6662",
+    "sha12": "6baeb3eed4d1",
+    "label": "Exit portal"
+  },
+  {
+    "asset_id": "f6a60651-cb98-4cbd-af99-f89ee265dd04",
+    "sha12": "70dcaba94daf",
+    "label": "Rover idle"
+  },
+  {
+    "asset_id": "f6a60651-cb98-4cbd-af99-f89ee265dd04",
+    "sha12": "6e76ade82fca",
+    "label": "Rover walk"
+  },
+  {
+    "asset_id": "e068c330-8dcc-4f8f-9f04-d5d5d927fcd4",
+    "sha12": "a988000bbea2",
+    "label": "Wooden cargo crate"
+  }
+]

@@ -25,18 +25,27 @@ public class Tilemap
     }
 
     // Object-layer entries have a position but no tileset ID.
-    public readonly record struct MapElement(string Class, Vector2 Position, int? LocalId);
+    public readonly record struct MapElement(string Class, Vector2 Position, int? LocalId)
+    {
+        public IReadOnlyDictionary<string, string> Properties { get; init; }
+    }
 
     public static IReadOnlyList<MapElement> LoadElements(ContentManager content, string filename)
         => LoadElements(content, filename, out _);
 
     public static IReadOnlyList<MapElement> LoadElements(ContentManager content, string filename, out Point mapSize)
+        => LoadElements(content, filename, out mapSize, out _);
+
+    public static IReadOnlyList<MapElement> LoadElements(ContentManager content, string filename, out Point mapSize,
+        out IReadOnlyDictionary<string, string> mapProperties)
     {
         using var stream = TitleContainer.OpenStream(Path.Combine(content.RootDirectory, filename));
         var map = XDocument.Load(stream).Root;
         int tileWidth = (int)map.Attribute("tilewidth");
         int tileHeight = (int)map.Attribute("tileheight");
         mapSize = new Point((int)map.Attribute("width") * tileWidth, (int)map.Attribute("height") * tileHeight);
+        mapProperties = ReadProperties(map, StringComparer.Ordinal);
+
         var classes = Tileset.ReadTileClasses(map);
         var elements = new List<MapElement>();
 
@@ -66,11 +75,26 @@ public class Tilemap
             if (!string.IsNullOrEmpty(objectClass))
             {
                 var position = new Vector2((float)obj.Attribute("x"), (float)obj.Attribute("y"));
-                elements.Add(new MapElement(objectClass, position, null));
+                elements.Add(new MapElement(objectClass, position, null)
+                {
+                    Properties = ReadProperties(obj, StringComparer.OrdinalIgnoreCase)
+                });
             }
         }
 
         return elements;
+    }
+
+    private static IReadOnlyDictionary<string, string> ReadProperties(XElement element, StringComparer comparer)
+    {
+        var properties = new Dictionary<string, string>(comparer);
+        foreach (var property in element.Elements("properties").Elements("property"))
+        {
+            var name = (string)property.Attribute("name");
+            if (!string.IsNullOrEmpty(name))
+                properties[name] = (string)property.Attribute("value") ?? property.Value;
+        }
+        return properties;
     }
 
     /// <summary>

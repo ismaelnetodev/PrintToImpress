@@ -99,5 +99,7 @@ Each platform subfolder also holds that platform's manifest, where it has one:
 
 ## Notes
 
+See the [sound effect credits](Content/Assets/Audio/credits-license.txt).
+
 The MonoGame version is managed centrally in `Directory.Packages.props`, to make it easier to update the entire project at once. You can still override it per project if you need to.
 

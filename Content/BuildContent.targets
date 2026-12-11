@@ -10,6 +10,11 @@
       <ContentCommand>@(_ContentBuilderAssembly->'%(RootDir)%(Directory)%(Filename)')</ContentCommand>
     </PropertyGroup>
     <Exec Command="&quot;$(ContentCommand)&quot; $(ContentArgs)" WorkingDirectory="$(MSBuildThisFileDirectory)..\" CustomErrorRegularExpression="\[E\] .+" CustomWarningRegularExpression="\[W\] .+" />
+    <ItemGroup>
+      <LevelMap Include="$(MSBuildThisFileDirectory)Assets/Levels/maps/*.tmx" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(ContentOutput)/Content/Levels/maps.txt"
+      Lines="@(LevelMap->'Levels/maps/%(Filename)%(Extension)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
   </Target>
   <Target Name="AddGeneratedContentAssets" AfterTargets="BuildContent" Condition="'$(DesignTimeBuild)' != 'true'">
     <ItemGroup>

@@ -1,0 +1,47 @@
+Print to Impress — Audio credits
+
+Dystopian and The Nightclub — music by Tim Beek
+https://timbeek.itch.io/dystopian
+The author permits commercial use in projects and makes attribution optional.
+The supplied WAV files were converted to Ogg Vorbis for the game.
+
+Space UI Sounds by Oink55
+https://oinky55.itch.io/space-ui-sounds
+The author permits use in projects and makes attribution optional.
+Used: select1, select2, close1, pause, error and level-up.
+The trailing silence was shortened in level-up.
+
+The following sounds are released under CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+robot-track — spaceEngine_000 from Sci-fi Sounds by Kenney
+https://kenney.nl/assets/sci-fi-sounds
+Converted from the supplied Ogg Vorbis file to PCM WAV.
+
+crate-drag — scrape-1 from Scrapes by AntumDeluge
+https://opengameart.org/content/scrapes
+Trimmed, filtered, normalized and crossfaded to loop.
+
+crate-bridge — Wooden bang and slide by sophiehall3535
+https://freesound.org/people/sophiehall3535/sounds/245921/
+
+battery-lock — Mechanical switch (latch) 01 by xkeril
+https://freesound.org/people/xkeril/sounds/815492/
+
+power-on — Power On by fennelliott
+https://freesound.org/people/fennelliott/sounds/426402/
+
+switch-press — Metal Switch Button Toggle 01 by DustyWind
+https://freesound.org/people/DustyWind/sounds/697806/
+
+portal-open — doorOpen_000 from Sci-fi Sounds by Kenney
+https://kenney.nl/assets/sci-fi-sounds
+
+scanner — Scanner Beep SFX by MamickaBeeGames
+https://freesound.org/people/MamickaBeeGames/sounds/800358/
+
+printer — 3Dp 1shot click noise by p1nh0
+https://freesound.org/people/p1nh0/sounds/771478/
+
+The Freesound cues use the public audio previews. The cues were edited
+for timing and level and converted to PCM WAV for the game.

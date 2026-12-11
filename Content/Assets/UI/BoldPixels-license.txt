@@ -18,4 +18,5 @@ ShareAlike: If you remix, transform, or build upon the font itself, you must dis
 yukipixels.itch.io/boldpixels
 linktr.ee/yukipixels
 BoldPixels by YukiPixels. Bitmap atlas generated from the supplied TTF.
+The menu logo uses vector-traced BoldPixels glyphs. The lettering adaptation is licensed under CC BY-SA 4.0.
 https://creativecommons.org/licenses/by-sa/4.0/

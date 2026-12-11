@@ -38,6 +38,10 @@ public class GamePadInfo
     /// </summary>
     public Vector2 RightThumbStick => CurrentState.ThumbSticks.Right;
 
+    public Point DPadDirection => CardinalDirection(new Vector2(
+        (IsButtonDown(Buttons.DPadRight) ? 1 : 0) - (IsButtonDown(Buttons.DPadLeft) ? 1 : 0),
+        (IsButtonDown(Buttons.DPadUp) ? 1 : 0) - (IsButtonDown(Buttons.DPadDown) ? 1 : 0)));
+
     public static Point CardinalDirection(Vector2 stick)
     {
         if (Math.Max(Math.Abs(stick.X), Math.Abs(stick.Y)) < 0.45f)

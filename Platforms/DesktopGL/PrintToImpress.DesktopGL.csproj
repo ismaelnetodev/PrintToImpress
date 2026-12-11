@@ -13,6 +13,10 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\..\Resources\Icon.ico</ApplicationIcon>
   </PropertyGroup>
+  <ItemGroup Condition="$(RuntimeIdentifier.StartsWith('win-'))">
+    <!-- Wine may expose an incomplete Windows ICU API. -->
+    <RuntimeHostConfigurationOption Include="System.Globalization.UseNls" Value="true" />
+  </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="..\..\Resources\Icon.ico">
       <LogicalName>Icon.ico</LogicalName>

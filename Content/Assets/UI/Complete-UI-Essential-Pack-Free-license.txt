@@ -1,0 +1,8 @@
+Complete UI Essential Pack Free (Flat Theme)
+Artwork by Crusenho (Crusenho Agus Hennihuno)
+https://crusenho.itch.io/complete-ui-essential-pack
+
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+UI_Flat_Button02a_2.png is included as main-menu-button.png and tinted in-game.

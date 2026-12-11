@@ -105,4 +105,13 @@ public class Sprite
     {
         Region.Draw(spriteBatch, position, Color, Rotation, Origin, Scale, Effects, LayerDepth);
     }
+
+    public void DrawRows(SpriteBatch batch, Vector2 position, int top, int height, Color color)
+    {
+        var region = Region.SourceRectangle;
+        int sourceTop = (Effects & SpriteEffects.FlipVertically) == 0 ? top : region.Height - top - height;
+        var source = new Rectangle(region.X, region.Y + sourceTop, region.Width, height);
+        var origin = Origin - new Vector2(0f, top);
+        batch.Draw(Region.Texture, position, source, color, Rotation, origin, Scale, Effects, LayerDepth);
+    }
 }

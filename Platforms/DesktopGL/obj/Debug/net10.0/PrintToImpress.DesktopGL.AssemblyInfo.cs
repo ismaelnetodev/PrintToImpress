@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PrintToImpress")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+55d40b0922cbe41d56142c47f72894b850b72721")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f46a5c5ed376dcfa95e558b7d8b3c9867ad924a7")]
 [assembly: System.Reflection.AssemblyProductAttribute("PrintToImpress")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PrintToImpress")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

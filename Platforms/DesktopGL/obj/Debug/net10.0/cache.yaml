@@ -1,14 +1,3 @@
-Content/Levels/maps/teste.tmx:
-  contentRoot: Content
-  shouldBuild: false
-  importer: 
-  processor: 
-  compressContent: false
-  graphicsProfile: HiDef
-  dependencies:
-    Levels/maps/teste.tmx: 2026-12-07T23:30:33.7345394Z
-  outputs:
-    Content/Levels/maps/teste.tmx: 2026-12-07T23:30:33.7345394Z
 Content/Levels/tilesets/floor.xnb:
   contentRoot: Content
   shouldBuild: true
@@ -97,9 +86,9 @@ Content/Levels/maps/level02.tmx:
   compressContent: false
   graphicsProfile: HiDef
   dependencies:
-    Levels/maps/level02.tmx: 2026-12-07T14:07:42.7273083Z
+    Levels/maps/level02.tmx: 2026-12-08T19:06:36.0072343Z
   outputs:
-    Content/Levels/maps/level02.tmx: 2026-12-07T14:07:42.7273083Z
+    Content/Levels/maps/level02.tmx: 2026-12-08T19:06:36.0072343Z
 Content/UI/controls.xnb:
   contentRoot: Content
   shouldBuild: true
@@ -199,9 +188,9 @@ Content/UI/BoldPixels-license.txt:
   compressContent: false
   graphicsProfile: HiDef
   dependencies:
-    UI/BoldPixels-license.txt: 2026-12-07T21:05:41.8504414Z
+    UI/BoldPixels-license.txt: 2026-12-08T23:23:44.0447910Z
   outputs:
-    Content/UI/BoldPixels-license.txt: 2026-12-07T21:05:41.8504414Z
+    Content/UI/BoldPixels-license.txt: 2026-12-08T23:23:44.0447910Z
 Content/Tiles/exit-door.xnb:
   contentRoot: Content
   shouldBuild: true
@@ -239,6 +228,713 @@ Content/Tiles/exit-portal.xnb:
   compressContent: false
   graphicsProfile: HiDef
   dependencies:
-    Tiles/exit-portal.png: 2026-12-07T23:52:58.0849086Z
+    Tiles/exit-portal.png: 2026-12-08T00:39:06.9055095Z
   outputs:
-    Content/Tiles/exit-portal.xnb: 2026-12-07T23:59:17.4702165Z
+    Content/Tiles/exit-portal.xnb: 2026-12-08T00:39:20.3786263Z
+Content/Characters/robot-idle.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Characters/robot-idle.png: 2026-12-08T01:49:13.4158114Z
+  outputs:
+    Content/Characters/robot-idle.xnb: 2026-12-08T01:50:41.4351783Z
+Content/Characters/robot-walk.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Characters/robot-walk.png: 2026-12-08T01:49:13.4158828Z
+  outputs:
+    Content/Characters/robot-walk.xnb: 2026-12-08T01:50:41.4727501Z
+Content/Characters/robot-directional-walk.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Characters/robot-directional-walk.png: 2026-12-08T02:00:04.9849388Z
+  outputs:
+    Content/Characters/robot-directional-walk.xnb: 2026-12-08T02:01:22.3370374Z
+Content/Tiles/cargo-crate.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Tiles/cargo-crate.png: 2026-12-08T16:41:19.9300100Z
+  outputs:
+    Content/Tiles/cargo-crate.xnb: 2026-12-08T16:43:04.7728922Z
+Content/Tiles/pressure-plate-idle.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Tiles/pressure-plate-idle.png: 2026-12-08T16:50:26.7555246Z
+  outputs:
+    Content/Tiles/pressure-plate-idle.xnb: 2026-12-08T16:57:56.4349054Z
+Content/Tiles/pressure-plate-pressed.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Tiles/pressure-plate-pressed.png: 2026-12-08T16:50:26.7555837Z
+  outputs:
+    Content/Tiles/pressure-plate-pressed.xnb: 2026-12-08T16:57:56.4765779Z
+Content/UI/ink-drop.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    UI/ink-drop.png: 2026-12-08T18:12:03.3706393Z
+  outputs:
+    Content/UI/ink-drop.xnb: 2026-12-08T18:14:06.7495176Z
+Content/Tiles/gap.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Tiles/gap.png: 2026-12-08T19:06:50.5459322Z
+  outputs:
+    Content/Tiles/gap.xnb: 2026-12-08T19:10:46.3638302Z
+Content/Levels/maps/level03.tmx:
+  contentRoot: Content
+  shouldBuild: false
+  importer: 
+  processor: 
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Levels/maps/level03.tmx: 2026-12-09T00:16:08.5819423Z
+  outputs:
+    Content/Levels/maps/level03.tmx: 2026-12-09T00:16:08.5819423Z
+Content/Tiles/battery.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Tiles/battery.png: 2026-12-08T22:01:47.4740121Z
+  outputs:
+    Content/Tiles/battery.xnb: 2026-12-08T22:17:54.0540459Z
+Content/Tiles/power-source.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Tiles/power-source.png: 2026-12-08T22:01:47.4760835Z
+  outputs:
+    Content/Tiles/power-source.xnb: 2026-12-08T22:17:54.1097366Z
+Content/UI/Complete-UI-Essential-Pack-Free-license.txt:
+  contentRoot: Content
+  shouldBuild: false
+  importer: 
+  processor: 
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    UI/Complete-UI-Essential-Pack-Free-license.txt: 2026-12-08T22:38:43.8261231Z
+  outputs:
+    Content/UI/Complete-UI-Essential-Pack-Free-license.txt: 2026-12-08T22:38:43.8261231Z
+Content/UI/main-menu-button.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    UI/main-menu-button.png: 2026-12-08T22:38:43.9224462Z
+  outputs:
+    Content/UI/main-menu-button.xnb: 2026-12-08T22:47:16.0616284Z
+Content/UI/print-to-impress-logo.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    UI/print-to-impress-logo.png: 2026-12-08T23:23:35.8688616Z
+  outputs:
+    Content/UI/print-to-impress-logo.xnb: 2026-12-08T23:29:00.6286158Z
+Content/Levels/maps/level01.tmx:
+  contentRoot: Content
+  shouldBuild: false
+  importer: 
+  processor: 
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Levels/maps/level01.tmx: 2026-12-08T18:50:03.1528783Z
+  outputs:
+    Content/Levels/maps/level01.tmx: 2026-12-08T18:50:03.1528783Z
+Content/Levels/maps/level04.tmx:
+  contentRoot: Content
+  shouldBuild: false
+  importer: 
+  processor: 
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Levels/maps/level04.tmx: 2026-12-09T01:02:49.3513020Z
+  outputs:
+    Content/Levels/maps/level04.tmx: 2026-12-09T01:02:49.3513020Z
+Content/UI/cursor-arrow.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    UI/cursor-arrow.png: 2026-12-09T00:07:42.5834065Z
+  outputs:
+    Content/UI/cursor-arrow.xnb: 2026-12-09T00:54:18.3724646Z
+Content/UI/cursor-hand.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    UI/cursor-hand.png: 2026-12-09T00:16:59.6402151Z
+  outputs:
+    Content/UI/cursor-hand.xnb: 2026-12-09T00:54:18.4151392Z
+Content/Audio/select1.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.WavImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.SoundEffectProcessor
+    quality: Best
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Audio/select1.wav: 2026-12-09T01:22:55.4023848Z
+  outputs:
+    Content/Audio/select1.xnb: 2026-12-09T01:27:24.2344062Z
+Content/Audio/select2.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.WavImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.SoundEffectProcessor
+    quality: Best
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Audio/select2.wav: 2026-12-09T01:22:55.4062896Z
+  outputs:
+    Content/Audio/select2.xnb: 2026-12-09T01:27:24.2938806Z
+Content/Audio/close1.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.WavImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.SoundEffectProcessor
+    quality: Best
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Audio/close1.wav: 2026-12-09T01:22:55.4084544Z
+  outputs:
+    Content/Audio/close1.xnb: 2026-12-09T01:27:24.3268201Z
+Content/Audio/pause.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.WavImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.SoundEffectProcessor
+    quality: Best
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Audio/pause.wav: 2026-12-09T01:22:55.4110743Z
+  outputs:
+    Content/Audio/pause.xnb: 2026-12-09T01:27:24.4164089Z
+Content/Audio/error.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.WavImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.SoundEffectProcessor
+    quality: Best
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Audio/error.wav: 2026-12-09T01:22:55.4137747Z
+  outputs:
+    Content/Audio/error.xnb: 2026-12-09T01:27:24.5064102Z
+Content/Audio/level-up.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.WavImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.SoundEffectProcessor
+    quality: Best
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Audio/level-up.wav: 2026-12-09T01:23:59.3313412Z
+  outputs:
+    Content/Audio/level-up.xnb: 2026-12-09T01:27:24.5592507Z
+Content/Audio/crate-drag.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.WavImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.SoundEffectProcessor
+    quality: Best
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Audio/crate-drag.wav: 2026-12-09T01:23:57.4263127Z
+  outputs:
+    Content/Audio/crate-drag.xnb: 2026-12-09T01:27:24.6154119Z
+Content/Audio/crate-bridge.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.WavImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.SoundEffectProcessor
+    quality: Best
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Audio/crate-bridge.wav: 2026-12-09T01:23:57.5657382Z
+  outputs:
+    Content/Audio/crate-bridge.xnb: 2026-12-09T01:27:24.6399388Z
+Content/Audio/battery-lock.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.WavImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.SoundEffectProcessor
+    quality: Best
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Audio/battery-lock.wav: 2026-12-09T01:23:57.7240289Z
+  outputs:
+    Content/Audio/battery-lock.xnb: 2026-12-09T01:27:24.6634126Z
+Content/Audio/power-on.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.WavImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.SoundEffectProcessor
+    quality: Best
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Audio/power-on.wav: 2026-12-09T01:23:57.9652881Z
+  outputs:
+    Content/Audio/power-on.xnb: 2026-12-09T01:27:24.6990255Z
+Content/Audio/switch-press.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.WavImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.SoundEffectProcessor
+    quality: Best
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Audio/switch-press.wav: 2026-12-09T01:23:58.2003243Z
+  outputs:
+    Content/Audio/switch-press.xnb: 2026-12-09T01:27:24.7270285Z
+Content/Audio/portal-open.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.WavImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.SoundEffectProcessor
+    quality: Best
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Audio/portal-open.wav: 2026-12-09T01:23:58.4738104Z
+  outputs:
+    Content/Audio/portal-open.xnb: 2026-12-09T01:27:24.7654141Z
+Content/Audio/scanner.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.WavImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.SoundEffectProcessor
+    quality: Best
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Audio/scanner.wav: 2026-12-09T01:23:58.8010217Z
+  outputs:
+    Content/Audio/scanner.xnb: 2026-12-09T01:27:24.8024147Z
+Content/Audio/printer.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.WavImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.SoundEffectProcessor
+    quality: Best
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Audio/printer.wav: 2026-12-09T01:23:59.0443369Z
+  outputs:
+    Content/Audio/printer.xnb: 2026-12-09T01:27:24.8365016Z
+Content/Audio/credits-license.txt:
+  contentRoot: Content
+  shouldBuild: false
+  importer: 
+  processor: 
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Audio/credits-license.txt: 2026-12-09T02:01:12.8357156Z
+  outputs:
+    Content/Audio/credits-license.txt: 2026-12-09T02:01:12.8357156Z
+Content/Audio/robot-track.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.WavImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.SoundEffectProcessor
+    quality: Best
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Audio/robot-track.wav: 2026-12-09T01:57:59.2658260Z
+  outputs:
+    Content/Audio/robot-track.xnb: 2026-12-09T02:07:15.1941302Z
+Content/Audio/dystopian.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.OggImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.SongProcessor
+    quality: Best
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Audio/dystopian.ogg: 2026-12-09T01:40:04.0117704Z
+  outputs:
+    Content/Audio/dystopian.ogg: 2026-12-09T01:42:25.8208913Z
+    Content/Audio/dystopian.xnb: 2026-12-09T01:42:25.8652971Z
+Content/Levels/maps/level05.tmx:
+  contentRoot: Content
+  shouldBuild: false
+  importer: 
+  processor: 
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Levels/maps/level05.tmx: 2026-12-10T00:06:28.7976527Z
+  outputs:
+    Content/Levels/maps/level05.tmx: 2026-12-10T00:06:28.7976527Z
+Content/Audio/the-nightclub.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.OggImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.SongProcessor
+    quality: Best
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Audio/the-nightclub.ogg: 2026-12-09T02:01:14.5797416Z
+  outputs:
+    Content/Audio/the-nightclub.ogg: 2026-12-09T02:07:16.5221501Z
+    Content/Audio/the-nightclub.xnb: 2026-12-09T02:07:16.5661508Z
+Content/UI/rounded-volume-frame.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    UI/rounded-volume-frame.png: 2026-12-09T02:43:32.3332995Z
+  outputs:
+    Content/UI/rounded-volume-frame.xnb: 2026-12-09T02:45:40.8151658Z
+Content/Levels/maps/level06.tmx:
+  contentRoot: Content
+  shouldBuild: false
+  importer: 
+  processor: 
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Levels/maps/level06.tmx: 2026-12-10T00:21:31.5600711Z
+  outputs:
+    Content/Levels/maps/level06.tmx: 2026-12-10T00:21:31.5600711Z
+Content/Levels/maps/level07.tmx:
+  contentRoot: Content
+  shouldBuild: false
+  importer: 
+  processor: 
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Levels/maps/level07.tmx: 2026-12-10T17:04:24.8401861Z
+  outputs:
+    Content/Levels/maps/level07.tmx: 2026-12-10T17:04:24.8401861Z
+Content/Tiles/iron-box.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Tiles/iron-box.png: 2026-12-10T00:58:14.5060683Z
+  outputs:
+    Content/Tiles/iron-box.xnb: 2026-12-10T01:03:08.4592520Z
+Content/Tiles/magnet.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Tiles/magnet.png: 2026-12-10T16:55:22.0100870Z
+  outputs:
+    Content/Tiles/magnet.xnb: 2026-12-10T16:57:40.1383937Z
+Content/Audio/magnet-charge.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.WavImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.SoundEffectProcessor
+    quality: Best
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Audio/magnet-charge.wav: 2026-12-10T17:15:56.9824851Z
+  outputs:
+    Content/Audio/magnet-charge.xnb: 2026-12-10T17:49:14.7309322Z
+Content/Audio/magnet-lock.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.WavImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.SoundEffectProcessor
+    quality: Best
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Audio/magnet-lock.wav: 2026-12-10T17:15:56.9840270Z
+  outputs:
+    Content/Audio/magnet-lock.xnb: 2026-12-10T17:49:14.7729329Z
+Content/Splash/horizonte-studio.zip:
+  contentRoot: Content
+  shouldBuild: false
+  importer: 
+  processor: 
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Splash/horizonte-studio.zip: 2026-12-11T15:05:42.5719300Z
+  outputs:
+    Content/Splash/horizonte-studio.zip: 2026-12-11T15:05:42.5719300Z
