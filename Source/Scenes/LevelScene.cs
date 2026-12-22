@@ -24,6 +24,7 @@ public class LevelScene : Scene
     private const int DefaultStartingInk = 3;
     private const float SwitchCoverage = 0.60f;
     private const float ExitPulseDuration = 0.50f;
+    private const int MagnetRangeTiles = 7;
     private const float MagnetPullDelay = 0.9f;
     private const float MagnetPullSpeed = 32f;
     private static readonly Point[] AimDirections = [new(-1, 0), new(1, 0), new(0, -1), new(0, 1)];
@@ -381,12 +382,21 @@ public class LevelScene : Scene
             if (_bridges.ContainsKey(front) || _magneticPulls.Values.Any(pull => pull.Destination == front))
                 continue;
 
-            var near = front.ToVector2();
-            var far = (front + tileStep).ToVector2();
-            var item = candidates.FirstOrDefault(item => item.Position == near && !_magneticPulls.ContainsKey(item)) ??
-                candidates.FirstOrDefault(item => item.Position == far && !_magneticPulls.ContainsKey(item));
-            if (item != null)
-                _magneticPulls.Add(item, new MagneticPull(magnet, item, front));
+            for (int offset = 0; offset < MagnetRangeTiles; offset++)
+            {
+                var tile = front + tileStep * new Point(offset);
+                if (obstacles.Contains(tile))
+                    break;
+
+                var origin = tile.ToVector2();
+                var item = candidates.FirstOrDefault(item => item.Position == origin && !_magneticPulls.ContainsKey(item));
+                if (item == null)
+                    continue;
+
+                if (!IsMagneticPathBlocked(item, front, obstacles))
+                    _magneticPulls.Add(item, new MagneticPull(magnet, item, front));
+                break;
+            }
         }
 
         foreach (var pull in _magneticPulls.Values)
@@ -397,8 +407,7 @@ public class LevelScene : Scene
 
             var item = pull.Item;
             var target = pull.Destination;
-            if (obstacles.Contains(target) || _bridges.ContainsKey(target) ||
-                FindObjectAt(TileBounds(target), item as CopyableObject) != null)
+            if (_bridges.ContainsKey(target) || IsMagneticPathBlocked(item, target, obstacles))
             {
                 if (MagneticPullOverlapsPlayer(item, pull.Origin))
                 {
@@ -444,6 +453,16 @@ public class LevelScene : Scene
             AddBridge(target, box.Sprite);
             box.IsBridge = true;
         }
+    }
+
+    private bool IsMagneticPathBlocked(IMagneticObject item, Point target, IReadOnlySet<Point> obstacles)
+    {
+        var origin = item.Position;
+        var path = new RectangleF(Math.Min(origin.X, target.X), Math.Min(origin.Y, target.Y),
+            TileSize + Math.Abs(origin.X - target.X), TileSize + Math.Abs(origin.Y - target.Y));
+        return obstacles.Any(tile => path.Intersects(TileBounds(tile))) ||
+            _objects.Exists(obj => !ReferenceEquals(obj, item) && obj is not IronBox { IsBridge: true } &&
+                path.Intersects(obj.GetBounds(TileSize)));
     }
 
     private static Vector2 AdvanceMagneticPull(Vector2 current, Vector2 destination, float elapsedSeconds)
@@ -535,15 +554,12 @@ public class LevelScene : Scene
         return overlap.Width * overlap.Height;
     }
 
-    private CopyableObject FindObjectAt(RectangleF tile, CopyableObject ignored = null)
+    private CopyableObject FindObjectAt(RectangleF tile)
     {
         CopyableObject source = null;
         float bestArea = 0f;
         foreach (var obj in _objects)
         {
-            if (obj == ignored)
-                continue;
-
             float area = OverlapArea(tile, obj.GetBounds(TileSize));
             if (area > bestArea)
             {
